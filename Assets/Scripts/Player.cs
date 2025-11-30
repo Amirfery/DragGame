@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -43,6 +44,9 @@ public class Player : MonoBehaviour
     [SerializeField] private Color engineHighSpeedColor;
     [SerializeField] private Volume postProcess;
     [SerializeField] private float maximumForce;
+    [SerializeField] private StudioEventEmitter engineSound;
+    [SerializeField] private StudioEventEmitter goldenBoostSound;
+    [SerializeField] private StudioEventEmitter silverBoostSound;
 
     [Header("EngineData")] 
     [SerializeField] private AnimationCurve normalCurve;
@@ -68,16 +72,13 @@ public class Player : MonoBehaviour
     {
         if (_hasFinished)
             return;
-        SetThrottle(Input.GetKey(KeyCode.W));
         if (_isAccelerating && !_hasStarted)
             _hasStarted = true;
         if (_hasStarted)
             _timer += Time.deltaTime;
         ChangeVisuals();
-        SetGearShift();
         if (_rb.linearVelocity.magnitude > _topSpeed)
             _topSpeed = _rb.linearVelocity.magnitude;
-        Debug.Log(_currentRpm);
     }
 
     private void FixedUpdate()
@@ -91,14 +92,16 @@ public class Player : MonoBehaviour
 
     public void SetGearShift()
     {
-        if (!Input.GetKeyDown(KeyCode.LeftShift) || _currentGear >= gearboxCoefficient.Count - 1) return;
+        if (_currentGear >= gearboxCoefficient.Count - 1) return;
         if (_currentRpm <= silverCurveRpmRange.y && _currentRpm >= silverCurveRpmRange.x)
         {
             _torqueCurveType = TorqueCurveType.Silver;
+            silverBoostSound.Play();
         }
         else if (_currentRpm <= goldenCurveRpmRange.y && _currentRpm >= goldenCurveRpmRange.x)
         {
             _torqueCurveType = TorqueCurveType.Golden;
+            goldenBoostSound.Play();
         }
         _currentGear = Mathf.Clamp(_currentGear + 1, 0, gearboxCoefficient.Count - 1);
         _currentRpm *= 0.3f;
@@ -126,6 +129,9 @@ public class Player : MonoBehaviour
         var main = engineParticles.main;
         main.startColor = destEngineColor;
         main.startLifetime = destLifetime;
+        engineSound.EventInstance.getParameterByName("RPM", out float currentSoundRpm);
+        engineSound.SetParameter("RPM", Interpolate(currentSoundRpm, _currentRpm / engineMaxRpm, Time.deltaTime, 1f));
+        UIManager.Instance.UpdateFill(Interpolate(UIManager.Instance.GetCurrentFilledImage(), _currentRpm / engineMaxRpm, Time.deltaTime, 10.0f));
     }
 
     private float CalculateDragForce()
@@ -192,6 +198,7 @@ public class Player : MonoBehaviour
     public void CrossedTheFinishLine()
     {
         _hasFinished = true;
+        UIManager.Instance.ShowEndPage(_timer, _topSpeed);
         Debug.Log(_timer);
         Debug.Log(_topSpeed);
     }
