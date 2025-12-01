@@ -47,6 +47,8 @@ public class Player : MonoBehaviour
     [SerializeField] private StudioEventEmitter engineSound;
     [SerializeField] private StudioEventEmitter goldenBoostSound;
     [SerializeField] private StudioEventEmitter silverBoostSound;
+    [SerializeField] private float silverCurvePowerBoost;
+    [SerializeField] private float goldCurvePowerBoost;
 
     [Header("EngineData")] 
     [SerializeField] private AnimationCurve normalCurve;
@@ -60,6 +62,24 @@ public class Player : MonoBehaviour
     [SerializeField] private float engineMaxRpm;
     [SerializeField] private float nominalPowerMultiplier;
 
+    [SerializeField] private float driveRadius;
+
+    [ContextMenu("Generate Curves")]
+    public void GenerateCurves()
+    {
+        goldenCurve = new AnimationCurve();
+        silverCurve = new AnimationCurve();
+        foreach (var key in normalCurve.keys)
+        {
+            var temp = key;
+            temp.value *= goldCurvePowerBoost;
+            goldenCurve.AddKey(temp);
+            var temp2 = key;
+            temp2.value *= silverCurvePowerBoost;
+            silverCurve.AddKey(temp2);
+        }
+    }
+    
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
@@ -72,6 +92,7 @@ public class Player : MonoBehaviour
     {
         if (_hasFinished)
             return;
+        //_isAccelerating = Input.GetKey(KeyCode.W);
         if (_isAccelerating && !_hasStarted)
             _hasStarted = true;
         if (_hasStarted)
@@ -79,6 +100,7 @@ public class Player : MonoBehaviour
         ChangeVisuals();
         if (_rb.linearVelocity.magnitude > _topSpeed)
             _topSpeed = _rb.linearVelocity.magnitude;
+        UIManager.Instance.SetSpeed(_rb.linearVelocity.magnitude);
     }
 
     private void FixedUpdate()
@@ -86,25 +108,29 @@ public class Player : MonoBehaviour
         SetGearboxRpm();
         SetEngineRpm();
         _currentForce = GetOutputNm();
-        var force = Vector3.forward * (_currentForce * gearboxCoefficient[_currentGear] - CalculateDragForce());
-        _rb.AddForce(force);
+        var force = Vector3.forward * (_currentForce * gearboxCoefficient[_currentGear] * mainGearRatio / driveRadius);
+        _rb.AddForce(force, ForceMode.Force);
     }
 
     public void SetGearShift()
     {
-        if (_currentGear >= gearboxCoefficient.Count - 1) return;
-        if (_currentRpm <= silverCurveRpmRange.y && _currentRpm >= silverCurveRpmRange.x)
-        {
-            _torqueCurveType = TorqueCurveType.Silver;
-            silverBoostSound.Play();
-        }
-        else if (_currentRpm <= goldenCurveRpmRange.y && _currentRpm >= goldenCurveRpmRange.x)
+        if ( _currentGear >= gearboxCoefficient.Count - 1) return;
+        if (_currentRpm <= goldenCurveRpmRange.y && _currentRpm >= goldenCurveRpmRange.x)
         {
             _torqueCurveType = TorqueCurveType.Golden;
             goldenBoostSound.Play();
         }
+        else if (_currentRpm <= silverCurveRpmRange.y && _currentRpm >= silverCurveRpmRange.x)
+        {
+            _torqueCurveType = TorqueCurveType.Silver;
+            silverBoostSound.Play();
+        }
+        else
+        {
+            _torqueCurveType = TorqueCurveType.Normal;
+        }
         _currentGear = Mathf.Clamp(_currentGear + 1, 0, gearboxCoefficient.Count - 1);
-        _currentRpm *= 0.3f;
+        UIManager.Instance.SetGear(_currentGear);
     }
 
     public void SetThrottle(bool enable)
@@ -131,7 +157,7 @@ public class Player : MonoBehaviour
         main.startLifetime = destLifetime;
         engineSound.EventInstance.getParameterByName("RPM", out float currentSoundRpm);
         engineSound.SetParameter("RPM", Interpolate(currentSoundRpm, _currentRpm / engineMaxRpm, Time.deltaTime, 1f));
-        UIManager.Instance.UpdateFill(Interpolate(UIManager.Instance.GetCurrentFilledImage(), _currentRpm / engineMaxRpm, Time.deltaTime, 10.0f));
+        UIManager.Instance.UpdateFill(_currentRpm / engineMaxRpm);
     }
 
     private float CalculateDragForce()
@@ -141,12 +167,13 @@ public class Player : MonoBehaviour
 
     private void SetGearboxRpm()
     {
-        _gearBoxRpm = _rb.linearVelocity.magnitude / (2 * Mathf.PI) * mainGearRatio * 60;
+        float forwardSpeed = Vector3.Dot(_rb.linearVelocity, transform.forward);
+        _gearBoxRpm = forwardSpeed / (2 * Mathf.PI * driveRadius) * 60 / nominalPowerMultiplier;
     }
 
     private void SetEngineRpm()
     {
-        _engineRpm = gearboxCoefficient[_currentGear] * _gearBoxRpm;
+        _engineRpm = gearboxCoefficient[_currentGear] * _gearBoxRpm * mainGearRatio;
     }
 
     private float GetOutputNm()
@@ -162,10 +189,11 @@ public class Player : MonoBehaviour
                 Mathf.Clamp(_engineRpm / engineMinRpm, 1, 2) - 1);
         }
 
-        _currentRpm = Interpolate(_currentRpm, _engineRawRpm, Time.fixedDeltaTime, 0.5f);
+        _currentRpm = Interpolate(_currentRpm, _engineRawRpm, Time.fixedDeltaTime, 5f);
         if (!_isAccelerating)
             return 0;
-        return GetCorrespondingCurve().Evaluate(_engineRawRpm) * nominalPowerMultiplier;
+        var resultPower = GetCorrespondingCurve().Evaluate(_engineRawRpm) * nominalPowerMultiplier;
+        return resultPower * (_torqueCurveType == TorqueCurveType.Golden ? 2 : 1);
     }
 
     private float Interpolate(float source, float target, float deltaTime, float speed)

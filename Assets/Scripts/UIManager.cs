@@ -8,6 +8,8 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI topSpeedText;
     [SerializeField] private TextMeshProUGUI timeText;
+    [SerializeField] private TextMeshProUGUI gearText;
+    [SerializeField] private TextMeshProUGUI speedText;
     [SerializeField] private Image fillImage;
 
     [SerializeField] private GameObject endPanel;
@@ -21,6 +23,16 @@ public class UIManager : MonoBehaviour
         endPanel.SetActive(true);
         topSpeedText.text = $"Top Speed: {speed}";
         timeText.text = $"Time: {time}";
+    }
+
+    public void SetGear(int gear)
+    {
+        gearText.text = $"Gear: {gear + 1}";
+    }
+    
+    public void SetSpeed(float speed)
+    {
+        speedText.text = $"Speed: {(int)speed} m/s";
     }
 
     public void UpdateFill(float fill)
