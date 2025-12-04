@@ -1,0 +1,428 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42870ab4b1458824ab706e66c1c5ad1e, type: 3}
+  m_Name: EngineData
+  m_EditorClassIdentifier: 
+  normalCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.3344618
+      outSlope: 0.3344618
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.67122215
+    - serializedVersion: 3
+      time: 500
+      value: 150
+      inSlope: 0.2986755
+      outSlope: 0.2986755
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 1000
+      value: 276
+      inSlope: 0.11619145
+      outSlope: 0.11619145
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 2000
+      value: 380
+      inSlope: 0.09993407
+      outSlope: 0.09993407
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.82768553
+    - serializedVersion: 3
+      time: 3000
+      value: 449
+      inSlope: 0.10426967
+      outSlope: 0.10426967
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.72323585
+    - serializedVersion: 3
+      time: 3500
+      value: 495
+      inSlope: 0.066351764
+      outSlope: 0.066351764
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 4000
+      value: 529.8321
+      inSlope: 0.0118784495
+      outSlope: 0.0118784495
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 4500
+      value: 506
+      inSlope: -0.08218092
+      outSlope: -0.08218092
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.30667034
+    - serializedVersion: 3
+      time: 5016.2876
+      value: 483
+      inSlope: -0.05986661
+      outSlope: -0.05986661
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 6000
+      value: 437
+      inSlope: -0.07237896
+      outSlope: -0.07237896
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 7000
+      value: 391
+      inSlope: -0.050189503
+      outSlope: -0.050189503
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.66702634
+    - serializedVersion: 3
+      time: 8000
+      value: 345
+      inSlope: -0.045982048
+      outSlope: -0.045982048
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 9000
+      value: 299
+      inSlope: -0.02729753
+      outSlope: -0.02729753
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.95797753
+    - serializedVersion: 3
+      time: 10000
+      value: 265
+      inSlope: -0.0012782771
+      outSlope: -0.0012782771
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  silverCurveRpmRange: {x: 6600, y: 7200}
+  silverCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.3344618
+      outSlope: 0.3344618
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.67122215
+    - serializedVersion: 3
+      time: 500
+      value: 180
+      inSlope: 0.2986755
+      outSlope: 0.2986755
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 1000
+      value: 331.2
+      inSlope: 0.11619145
+      outSlope: 0.11619145
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 2000
+      value: 456.00003
+      inSlope: 0.09993407
+      outSlope: 0.09993407
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.82768553
+    - serializedVersion: 3
+      time: 3000
+      value: 538.80005
+      inSlope: 0.10426967
+      outSlope: 0.10426967
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.72323585
+    - serializedVersion: 3
+      time: 3500
+      value: 594
+      inSlope: 0.066351764
+      outSlope: 0.066351764
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 4000
+      value: 635.7985
+      inSlope: 0.0118784495
+      outSlope: 0.0118784495
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 4500
+      value: 607.2
+      inSlope: -0.08218092
+      outSlope: -0.08218092
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.30667034
+    - serializedVersion: 3
+      time: 5016.2876
+      value: 579.60004
+      inSlope: -0.05986661
+      outSlope: -0.05986661
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 6000
+      value: 524.4
+      inSlope: -0.07237896
+      outSlope: -0.07237896
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 7000
+      value: 469.2
+      inSlope: -0.050189503
+      outSlope: -0.050189503
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.66702634
+    - serializedVersion: 3
+      time: 8000
+      value: 414.00003
+      inSlope: -0.045982048
+      outSlope: -0.045982048
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 9000
+      value: 358.80002
+      inSlope: -0.02729753
+      outSlope: -0.02729753
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.95797753
+    - serializedVersion: 3
+      time: 10000
+      value: 318
+      inSlope: -0.0012782771
+      outSlope: -0.0012782771
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  goldenCurveRpmRange: {x: 7200, y: 7500}
+  goldenCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.3344618
+      outSlope: 0.3344618
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.67122215
+    - serializedVersion: 3
+      time: 500
+      value: 225
+      inSlope: 0.2986755
+      outSlope: 0.2986755
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 1000
+      value: 414
+      inSlope: 0.11619145
+      outSlope: 0.11619145
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 2000
+      value: 570
+      inSlope: 0.09993407
+      outSlope: 0.09993407
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.82768553
+    - serializedVersion: 3
+      time: 3000
+      value: 673.5
+      inSlope: 0.10426967
+      outSlope: 0.10426967
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.72323585
+    - serializedVersion: 3
+      time: 3500
+      value: 742.5
+      inSlope: 0.066351764
+      outSlope: 0.066351764
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 4000
+      value: 794.74817
+      inSlope: 0.0118784495
+      outSlope: 0.0118784495
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 4500
+      value: 759
+      inSlope: -0.08218092
+      outSlope: -0.08218092
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.30667034
+    - serializedVersion: 3
+      time: 5016.2876
+      value: 724.5
+      inSlope: -0.05986661
+      outSlope: -0.05986661
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 6000
+      value: 655.5
+      inSlope: -0.07237896
+      outSlope: -0.07237896
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 7000
+      value: 586.5
+      inSlope: -0.050189503
+      outSlope: -0.050189503
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.66702634
+    - serializedVersion: 3
+      time: 8000
+      value: 517.5
+      inSlope: -0.045982048
+      outSlope: -0.045982048
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 1
+    - serializedVersion: 3
+      time: 9000
+      value: 448.5
+      inSlope: -0.02729753
+      outSlope: -0.02729753
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.95797753
+    - serializedVersion: 3
+      time: 10000
+      value: 397.5
+      inSlope: -0.0012782771
+      outSlope: -0.0012782771
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  mainGearRatio: 3.5
+  engineMinRpm: 1000
+  engineAccelerationMinRpm: 3000
+  engineMaxRpm: 10000
+  nominalPowerMultiplier: 15
+  driveRadius: 0.3
+  maximumForce: 729
+  gearboxCoefficient:
+  - 3
+  - 1.62
+  - 0.99
+  - 0.67
+  - 0.5
+  - 0.4
+  speedBoostOnGold: 1000
+  speedBoostOnSilver: 500

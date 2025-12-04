@@ -4959,6 +4959,55 @@ MonoBehaviour:
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
+--- !u!1 &5460473160565394253
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3348237099330613493}
+  - component: {fileID: 85196269716998789}
+  m_Layer: 0
+  m_Name: Global Volume (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3348237099330613493
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5460473160565394253}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 858.93317, y: 490.57025, z: 1126.5626}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3567564566597392003}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &85196269716998789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5460473160565394253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 345b6e5fc08acdb4f8dd3ec47108aeb3, type: 2}
 --- !u!1 &6184105803630891063
 GameObject:
   m_ObjectHideFlags: 0
@@ -5059,6 +5108,7 @@ Transform:
   - {fileID: 605401076540549247}
   - {fileID: 8668184816141531941}
   - {fileID: 608817828470105482}
+  - {fileID: 3348237099330613493}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &2816281103622637837
@@ -5069,7 +5119,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6621884735835681805}
   serializedVersion: 4
-  m_Mass: 1500
+  m_Mass: 500
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -5100,211 +5150,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f63531e8363d0743807f828c6152847, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gearboxCoefficient:
-  - 6
-  - 2.5
-  - 1.8
-  - 1.3
-  - 1
-  - 0.8
-  dragCoefficient: 0.2
-  visualsChange: {x: 3000, y: 4000}
   meshObject: {fileID: 8081741931579861298}
   engineParticles: {fileID: 1332715287875947803}
   engineLowSpeedColor: {r: 1, g: 0.49019608, b: 0, a: 1}
   engineHighSpeedColor: {r: 0.18769836, g: 0, b: 1, a: 1}
-  postProcess: {fileID: 0}
-  maximumForce: 20000
+  postProcess: {fileID: 85196269716998789}
   engineSound: {fileID: 1592093768861901380}
   goldenBoostSound: {fileID: 4876377003423839748}
   silverBoostSound: {fileID: 6771464363720046846}
-  normalCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: -0.198902
-      outSlope: -0.198902
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.19883351
-    - serializedVersion: 3
-      time: 1745.6425
-      value: 7024.5845
-      inSlope: 0.61624813
-      outSlope: 0.61624813
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.11592617
-    - serializedVersion: 3
-      time: 3852.2715
-      value: 8396.229
-      inSlope: 0.0118784495
-      outSlope: 0.0118784495
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 7719.0337
-      value: 5099.307
-      inSlope: -1.6005723
-      outSlope: -1.6005723
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.19278985
-    - serializedVersion: 3
-      time: 9648.378
-      value: 4409.1514
-      inSlope: -0.6395217
-      outSlope: -0.6395217
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.54157794
-    - serializedVersion: 3
-      time: 9989.3955
-      value: 4330.1343
-      inSlope: 0.0021534853
-      outSlope: 0.0021534853
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.19336161
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  silverCurveRpmRange: {x: 5000, y: 8000}
-  silverCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: -0.198902
-      outSlope: -0.198902
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.19883351
-    - serializedVersion: 3
-      time: 1803.6522
-      value: 11749.904
-      inSlope: 0.61624813
-      outSlope: 0.61624813
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.11592617
-    - serializedVersion: 3
-      time: 3910.2812
-      value: 13121.549
-      inSlope: 0.0118784495
-      outSlope: 0.0118784495
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 7055.9404
-      value: 10365.895
-      inSlope: -0.65852326
-      outSlope: -0.65852326
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.1941237
-    - serializedVersion: 3
-      time: 9688.849
-      value: 7920.0103
-      inSlope: -0.24584879
-      outSlope: -0.24584879
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.9842038
-    - serializedVersion: 3
-      time: 10010.6045
-      value: 7778.03
-      inSlope: 0.0021534853
-      outSlope: 0.0021534853
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.19336161
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  goldenCurveRpmRange: {x: 8000, y: 9000}
-  goldenCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: -0.198902
-      outSlope: -0.198902
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.19883351
-    - serializedVersion: 3
-      time: 1889.1083
-      value: 19594.566
-      inSlope: 0.61624813
-      outSlope: 0.61624813
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.11592617
-    - serializedVersion: 3
-      time: 3995.7373
-      value: 20999.176
-      inSlope: 0.0118784495
-      outSlope: 0.0118784495
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 7141.3965
-      value: 18210.559
-      inSlope: -1.1710898
-      outSlope: -1.1710898
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.73743236
-      outWeight: 0.1941237
-    - serializedVersion: 3
-      time: 9646.838
-      value: 13447.04
-      inSlope: -1.0274239
-      outSlope: -1.0274239
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.5463714
-    - serializedVersion: 3
-      time: 10042.451
-      value: 13372.121
-      inSlope: 0.0021534853
-      outSlope: 0.0021534853
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.19336161
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  mainGearRatio: 1.3
-  engineMinRpm: 800
-  engineAccelerationMinRpm: 900
-  engineMaxRpm: 10000
-  nominalPowerMultiplier: 1
+  engineData: {fileID: 11400000, guid: 973e3c6c7c3c59e448402f1a24814858, type: 2}
+  engineVisuals: {fileID: 11400000, guid: 1c8b7f203f7c04540b063df137bf2863, type: 2}
 --- !u!136 &7035156013525005830
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5372,6 +5227,7 @@ GameObject:
   - component: {fileID: 3203517841539584485}
   - component: {fileID: 8954926798041298158}
   - component: {fileID: 6087508183533720229}
+  - component: {fileID: 400182488623222394}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5503,6 +5359,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 6621884735835681805}
+--- !u!114 &400182488623222394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528840803037795406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e674220782cafe43a1cf0a0103821e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  power: 0.15
 --- !u!1001 &3007769738432714096
 PrefabInstance:
   m_ObjectHideFlags: 0

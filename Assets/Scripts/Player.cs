@@ -1,10 +1,8 @@
-using System;
-using System.Collections.Generic;
+using DefaultNamespace;
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.Serialization;
 using Mathf = UnityEngine.Mathf;
 
 enum TorqueCurveType
@@ -27,62 +25,32 @@ public class Player : MonoBehaviour
     private bool _hasFinished;
     private float _topSpeed;
     private Camera _mainCamera;
-
+    private CameraShake _shake;
     private float _engineRawRpm;
     private bool _isAccelerating;
     private int _currentGear;
     private float _currentForce;
     private float _timer;
     private LensDistortion _lensDistortion;
+    private float _boostedSpeeds;
 
-    [SerializeField] private List<float> gearboxCoefficient;
-    [SerializeField] private float dragCoefficient;
-    [SerializeField] private Vector2 visualsChange;
     [SerializeField] private GameObject meshObject;
     [SerializeField] private ParticleSystem engineParticles;
     [SerializeField] private Color engineLowSpeedColor;
     [SerializeField] private Color engineHighSpeedColor;
     [SerializeField] private Volume postProcess;
-    [SerializeField] private float maximumForce;
     [SerializeField] private StudioEventEmitter engineSound;
     [SerializeField] private StudioEventEmitter goldenBoostSound;
     [SerializeField] private StudioEventEmitter silverBoostSound;
-    [SerializeField] private float silverCurvePowerBoost;
-    [SerializeField] private float goldCurvePowerBoost;
 
-    [Header("EngineData")] 
-    [SerializeField] private AnimationCurve normalCurve;
-    [SerializeField] private Vector2 silverCurveRpmRange;
-    [SerializeField] private AnimationCurve silverCurve;
-    [SerializeField] private Vector2 goldenCurveRpmRange;
-    [SerializeField] private AnimationCurve goldenCurve;
-    [SerializeField] private float mainGearRatio;
-    [SerializeField] private float engineMinRpm;
-    [SerializeField] private float engineAccelerationMinRpm;
-    [SerializeField] private float engineMaxRpm;
-    [SerializeField] private float nominalPowerMultiplier;
-
-    [SerializeField] private float driveRadius;
-
-    [ContextMenu("Generate Curves")]
-    public void GenerateCurves()
-    {
-        goldenCurve = new AnimationCurve();
-        silverCurve = new AnimationCurve();
-        foreach (var key in normalCurve.keys)
-        {
-            var temp = key;
-            temp.value *= goldCurvePowerBoost;
-            goldenCurve.AddKey(temp);
-            var temp2 = key;
-            temp2.value *= silverCurvePowerBoost;
-            silverCurve.AddKey(temp2);
-        }
-    }
+    [SerializeField] private EngineData engineData;
+    
+    [SerializeField] private EngineVisuals engineVisuals;
     
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
+        _shake = GetComponentInChildren<CameraShake>();
         _mainCamera = Camera.main;
         postProcess.profile.TryGet(out _lensDistortion);
         Instance = this;
@@ -92,7 +60,11 @@ public class Player : MonoBehaviour
     {
         if (_hasFinished)
             return;
-        //_isAccelerating = Input.GetKey(KeyCode.W);
+#if ENABLE_LEGACY_INPUT_MANAGER
+        _isAccelerating = Input.GetKey(KeyCode.W);
+        if (Input.GetKeyDown(KeyCode.LeftShift))
+            SetGearShift();
+#endif
         if (_isAccelerating && !_hasStarted)
             _hasStarted = true;
         if (_hasStarted)
@@ -108,92 +80,107 @@ public class Player : MonoBehaviour
         SetGearboxRpm();
         SetEngineRpm();
         _currentForce = GetOutputNm();
-        var force = Vector3.forward * (_currentForce * gearboxCoefficient[_currentGear] * mainGearRatio / driveRadius);
+        var force = Vector3.forward * (_currentForce * engineData.gearboxCoefficient[_currentGear] * engineData.mainGearRatio / engineData.driveRadius);
         _rb.AddForce(force, ForceMode.Force);
     }
 
     public void SetGearShift()
     {
-        if ( _currentGear >= gearboxCoefficient.Count - 1) return;
-        if (_currentRpm <= goldenCurveRpmRange.y && _currentRpm >= goldenCurveRpmRange.x)
+        if ( _currentGear >= engineData.gearboxCoefficient.Count - 1) return;
+        if (_currentRpm <= engineData. goldenCurveRpmRange.y && _currentRpm >= engineData.goldenCurveRpmRange.x)
         {
             _torqueCurveType = TorqueCurveType.Golden;
             goldenBoostSound.Play();
+            _rb.linearVelocity += new Vector3(0f, 0f, engineData.speedBoostOnGold);
+            _boostedSpeeds += engineData.speedBoostOnGold;
         }
-        else if (_currentRpm <= silverCurveRpmRange.y && _currentRpm >= silverCurveRpmRange.x)
+        else if (_currentRpm <= engineData.silverCurveRpmRange.y && _currentRpm >= engineData.silverCurveRpmRange.x)
         {
             _torqueCurveType = TorqueCurveType.Silver;
             silverBoostSound.Play();
+            _rb.linearVelocity += new Vector3(0f, 0f, engineData.speedBoostOnSilver);
+            _boostedSpeeds += engineData.speedBoostOnSilver;
         }
         else
         {
             _torqueCurveType = TorqueCurveType.Normal;
         }
-        _currentGear = Mathf.Clamp(_currentGear + 1, 0, gearboxCoefficient.Count - 1);
+        _currentGear = Mathf.Clamp(_currentGear + 1, 0, engineData.gearboxCoefficient.Count - 1);
         UIManager.Instance.SetGear(_currentGear);
     }
 
     public void SetThrottle(bool enable)
     {
-        Debug.Log(enable);
         _isAccelerating = enable;
     }
 
     private void ChangeVisuals()
     {
-        var alpha = _currentForce / (maximumForce * nominalPowerMultiplier);
-        var destFov = Mathf.Lerp(60, 90, alpha);
-        var destDistortion = Mathf.Lerp(0, -1, alpha);
-        var destScale = Mathf.Lerp(1, 1.5f, alpha);
-        var destEngineColor = Color.Lerp(engineLowSpeedColor, engineHighSpeedColor, alpha);
-        var destLifetime = Mathf.Lerp(0.7f, 1.5f, alpha);
-        _mainCamera.fieldOfView = Interpolate(_mainCamera.fieldOfView, destFov, Time.deltaTime, 1f);
-        _lensDistortion.intensity.value = Interpolate(_lensDistortion.intensity.value, destDistortion, Time.deltaTime, 1f);
-        meshObject.transform.localScale = new Vector3(meshObject.transform.localScale.x,
-            meshObject.transform.localScale.y,
-            Interpolate(meshObject.transform.localScale.z, destScale, Time.deltaTime, 1f));
-        var main = engineParticles.main;
-        main.startColor = destEngineColor;
-        main.startLifetime = destLifetime;
-        engineSound.EventInstance.getParameterByName("RPM", out float currentSoundRpm);
-        engineSound.SetParameter("RPM", Interpolate(currentSoundRpm, _currentRpm / engineMaxRpm, Time.deltaTime, 1f));
-        UIManager.Instance.UpdateFill(_currentRpm / engineMaxRpm);
+        ChangeForceBasedVisuals();
+        ChangeSpeedBasedVisuals();
+        ChangeRpmBasedVisuals();
     }
 
-    private float CalculateDragForce()
+    private void ChangeForceBasedVisuals()
     {
-        return Mathf.Pow(_rb.linearVelocity.z, 1) * dragCoefficient;
+        float forceAlpha = _currentForce / (engineData.maximumForce * engineData.nominalPowerMultiplier);
+        _mainCamera.fieldOfView = CalculateVisualInterpolate(forceAlpha, engineVisuals.fovChange, _mainCamera.fieldOfView);
+        _lensDistortion.intensity.value = CalculateVisualInterpolate(forceAlpha, engineVisuals.distortionChange, _lensDistortion.intensity.value);
+        
+        Vector3 scale = meshObject.transform.localScale;
+        meshObject.transform.localScale = new Vector3(scale.x, scale.y, CalculateVisualInterpolate(forceAlpha, engineVisuals.scaleChange, scale.z));
+        
+        var main = engineParticles.main;
+        main.startColor = Color.Lerp(engineVisuals.engineLowSpeedColor, engineVisuals.engineHighSpeedColor, forceAlpha);;
+        main.startLifetime =  Mathf.Lerp(engineVisuals.particleLifetimeChange.x, engineVisuals.particleLifetimeChange.y, forceAlpha);
+    }
+
+    private void ChangeSpeedBasedVisuals()
+    {
+        float speedAlpha = _rb.linearVelocity.magnitude / engineVisuals.maxSpeedForShake;
+        _shake.SetCameraShakeAmount(speedAlpha);
+    }
+
+    private void ChangeRpmBasedVisuals()
+    {
+        float rpmAlpha = _currentRpm / engineData.engineMaxRpm;
+        engineSound.EventInstance.getParameterByName("RPM", out float currentSoundRpm);
+        engineSound.SetParameter("RPM", Interpolate(currentSoundRpm, rpmAlpha, Time.deltaTime, 1f));
+        UIManager.Instance.UpdateFill(rpmAlpha);
+    }
+    
+    private float CalculateVisualInterpolate(float alpha, Vector2 minMax, float current)
+    {
+        return Interpolate(current, Mathf.Lerp(minMax.x, minMax.y, alpha), Time.deltaTime, 1f);
     }
 
     private void SetGearboxRpm()
     {
-        float forwardSpeed = Vector3.Dot(_rb.linearVelocity, transform.forward);
-        _gearBoxRpm = forwardSpeed / (2 * Mathf.PI * driveRadius) * 60 / nominalPowerMultiplier;
+        float forwardSpeed = Vector3.Dot(_rb.linearVelocity, transform.forward) - _boostedSpeeds;
+        _gearBoxRpm = forwardSpeed / (2 * Mathf.PI * engineData.driveRadius) * 60 / engineData.nominalPowerMultiplier;
     }
 
     private void SetEngineRpm()
     {
-        _engineRpm = gearboxCoefficient[_currentGear] * _gearBoxRpm * mainGearRatio;
+        _engineRpm = engineData.gearboxCoefficient[_currentGear] * _gearBoxRpm * engineData.mainGearRatio;
     }
 
     private float GetOutputNm()
     {
-        _engineRawRpm = Mathf.Clamp(_engineRpm, engineMinRpm, engineMaxRpm);
+        _engineRawRpm = Mathf.Clamp(_engineRpm, engineData.engineMinRpm, engineData.engineMaxRpm);
         if (_isAccelerating)
         {
-            _engineRawRpm = Mathf.Clamp(_engineRawRpm, engineAccelerationMinRpm, engineMaxRpm);
+            _engineRawRpm = Mathf.Clamp(_engineRawRpm, engineData.engineAccelerationMinRpm, engineData.engineMaxRpm);
         }
         else
         {
-            _engineRawRpm = Mathf.Lerp(engineMinRpm, _engineRpm * 0.8f,
-                Mathf.Clamp(_engineRpm / engineMinRpm, 1, 2) - 1);
+            _engineRawRpm = Mathf.Lerp(engineData.engineMinRpm, _engineRpm * 0.8f,
+                Mathf.Clamp(_engineRpm / engineData.engineMinRpm, 1, 2) - 1);
         }
-
-        _currentRpm = Interpolate(_currentRpm, _engineRawRpm, Time.fixedDeltaTime, 5f);
+        _currentRpm = Interpolate(_currentRpm, _engineRawRpm, Time.fixedDeltaTime, 15f);
         if (!_isAccelerating)
             return 0;
-        var resultPower = GetCorrespondingCurve().Evaluate(_engineRawRpm) * nominalPowerMultiplier;
-        return resultPower * (_torqueCurveType == TorqueCurveType.Golden ? 2 : 1);
+        return GetCorrespondingCurve().Evaluate(_engineRawRpm) * engineData.nominalPowerMultiplier;
     }
 
     private float Interpolate(float source, float target, float deltaTime, float speed)
@@ -213,13 +200,13 @@ public class Player : MonoBehaviour
         switch (_torqueCurveType)
         {
             case TorqueCurveType.Normal:
-                return normalCurve;
+                return engineData.normalCurve;
             case TorqueCurveType.Silver:
-                return silverCurve;
+                return engineData.silverCurve;
             case TorqueCurveType.Golden:
-                return goldenCurve;
+                return engineData.goldenCurve;
             default:
-                return normalCurve;
+                return engineData.normalCurve;
         }
     }
 
@@ -227,8 +214,6 @@ public class Player : MonoBehaviour
     {
         _hasFinished = true;
         UIManager.Instance.ShowEndPage(_timer, _topSpeed);
-        Debug.Log(_timer);
-        Debug.Log(_topSpeed);
     }
 
     public void Restart()
@@ -246,5 +231,7 @@ public class Player : MonoBehaviour
         _rb.linearVelocity = Vector3.zero;
         _currentGear = 0;
         _torqueCurveType = TorqueCurveType.Normal;
+        _boostedSpeeds = 0;
+        UIManager.Instance.SetGear(0);
     }
 }
